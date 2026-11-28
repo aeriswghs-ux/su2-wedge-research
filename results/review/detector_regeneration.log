@@ -1,0 +1,139 @@
+{
+  "detectors": [
+    {
+      "mesh": "coarse",
+      "method": "pressure_half",
+      "angle_deg": 39.297341264541366,
+      "absolute_error_deg": 0.016590580277501488,
+      "intercept_m": -0.002362249081924849,
+      "points": 19,
+      "evidence_label": "numerically supported",
+      "uses_theoretical_pressure_jump": true
+    },
+    {
+      "mesh": "coarse",
+      "method": "gradient_midpoint",
+      "angle_deg": 39.965156049482864,
+      "absolute_error_deg": 0.6512242046639969,
+      "intercept_m": -0.0139558701060642,
+      "points": 19,
+      "evidence_label": "unresolved",
+      "uses_theoretical_pressure_jump": false
+    },
+    {
+      "mesh": "coarse",
+      "method": "gradient_parabolic",
+      "angle_deg": 39.32171775128824,
+      "absolute_error_deg": 0.0077859064693726054,
+      "intercept_m": -0.004074272298968473,
+      "points": 19,
+      "evidence_label": "unresolved",
+      "uses_theoretical_pressure_jump": false
+    },
+    {
+      "mesh": "medium",
+      "method": "pressure_half",
+      "angle_deg": 39.30533798195981,
+      "absolute_error_deg": 0.008593862859058277,
+      "intercept_m": -0.001299915399573735,
+      "points": 37,
+      "evidence_label": "numerically supported",
+      "uses_theoretical_pressure_jump": true
+    },
+    {
+      "mesh": "medium",
+      "method": "gradient_midpoint",
+      "angle_deg": 39.42656653316472,
+      "absolute_error_deg": 0.11263468834584955,
+      "intercept_m": -0.004166714323826763,
+      "points": 37,
+      "evidence_label": "unresolved",
+      "uses_theoretical_pressure_jump": false
+    },
+    {
+      "mesh": "medium",
+      "method": "gradient_parabolic",
+      "angle_deg": 39.31635012654037,
+      "absolute_error_deg": 0.00241828172150349,
+      "intercept_m": -0.0021908399816888443,
+      "points": 37,
+      "evidence_label": "unresolved",
+      "uses_theoretical_pressure_jump": false
+    },
+    {
+      "mesh": "fine",
+      "method": "pressure_half",
+      "angle_deg": 39.30780474944869,
+      "absolute_error_deg": 0.006127095370175084,
+      "intercept_m": -0.0006504818042804534,
+      "points": 73,
+      "evidence_label": "numerically supported",
+      "uses_theoretical_pressure_jump": true
+    },
+    {
+      "mesh": "fine",
+      "method": "gradient_midpoint",
+      "angle_deg": 39.28810851669277,
+      "absolute_error_deg": 0.025823328126094225,
+      "intercept_m": -0.0007246553701753087,
+      "points": 73,
+      "evidence_label": "unresolved",
+      "uses_theoretical_pressure_jump": false
+    },
+    {
+      "mesh": "fine",
+      "method": "gradient_parabolic",
+      "angle_deg": 39.309283065839246,
+      "absolute_error_deg": 0.004648778979621682,
+      "intercept_m": -0.0010417171680190433,
+      "points": 73,
+      "evidence_label": "unresolved",
+      "uses_theoretical_pressure_jump": false
+    }
+  ],
+  "box_ranges": {
+    "coarse": {
+      "p2_p1": {
+        "min_error_pct": 0.00033535782912074943,
+        "max_error_pct": 0.10030924167993747
+      },
+      "rho2_rho1": {
+        "min_error_pct": 0.1089351574960231,
+        "max_error_pct": 0.2012457686802166
+      },
+      "mach_2": {
+        "min_error_pct": 0.07322962430222892,
+        "max_error_pct": 0.16651798967384127
+      }
+    },
+    "medium": {
+      "p2_p1": {
+        "min_error_pct": 0.0006823394519119092,
+        "max_error_pct": 0.007551842686258435
+      },
+      "rho2_rho1": {
+        "min_error_pct": 0.0027035442297820107,
+        "max_error_pct": 0.07959576231216377
+      },
+      "mach_2": {
+        "min_error_pct": 0.012023847776355413,
+        "max_error_pct": 0.10848828410521665
+      }
+    },
+    "fine": {
+      "p2_p1": {
+        "min_error_pct": 0.0015260447499559405,
+        "max_error_pct": 0.0017668223830435222
+      },
+      "rho2_rho1": {
+        "min_error_pct": 0.0001761222946053478,
+        "max_error_pct": 0.03001665444775758
+      },
+      "mach_2": {
+        "min_error_pct": 0.0009199311780435418,
+        "max_error_pct": 0.03802606713120394
+      }
+    }
+  },
+  "recorded_trials": 12
+}

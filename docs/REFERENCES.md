@@ -1,12 +1,21 @@
-# Sources
+# Sources and reading record
 
-Read these sources before citing them in your own paper. Links are starting points; keep track of the version or page you actually use.
+The listed sections were consulted on November 28, 2026 to revise the introduction, literature review and tests. This records section-level reading, not a claim that every book was read from cover to cover. External papers are linked, not copied into the release.
 
-- [SU2: Inviscid Supersonic Wedge tutorial](https://su2code.github.io/tutorials/Inviscid_Wedge/). Describes the Euler wedge case, HLLC scheme and inlet/outlet behavior. The tutorial page identifies an older SU2 version; this project's actual executable was 8.6.0.
-- [NASA Glenn: Oblique Shock Waves](https://www.grc.nasa.gov/www/k-12/airplane/oblique.html). Explains the shock relations and assumptions used by the equation solver.
-- [SU2 downloads](https://su2code.github.io/download.html) and [SU2 8.6.0 release](https://github.com/su2code/SU2/releases/tag/v8.6.0). Official solver sources.
-- [ParaView downloads](https://www.paraview.org/download/). Official visualization software source.
-- [Python downloads](https://www.python.org/downloads/). Official Python source.
-- [Educational oblique-shock example used by the starter tests](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/oblique-shock.html). The starter's test compares with rounded numbers from this example. The present publication work does not claim a new independent audit of that webpage.
+| ID | Source and link | Part consulted and why it matters |
+|---|---|---|
+| S1 | SU2 Project. *Inviscid Supersonic Wedge*. Web tutorial, no publication date shown. [Official tutorial](https://su2code.github.io/tutorials/Inviscid_Wedge/). | Problem setup, mesh and boundary-condition discussion. Supports the benchmark and outlet treatment. The tutorial describes an older SU2 version; our executable is 8.6.0. |
+| S2 | Ames Research Staff. 1953. *Equations, Tables, and Charts for Compressible Flow*. NACA Report 1135, pp. 613–681. [NASA PDF](https://www.nasa.gov/wp-content/uploads/2023/03/equations-tables-charts-compressibleflow-report-1135.pdf). | Printed pp. 620–621, oblique-shock equations 115–123. Provides conservation of mass, momentum and energy, and unchanged tangential velocity. Basis for the independent test. |
+| S3 | Genick Bar-Meir. *Fluid Mechanics*, section 12.2, “Oblique Shock.” Potto Project / Engineering LibreTexts, updated March 5, 2021. [Textbook section](https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_%28Bar-Meir%29/12%3A_Compressible_Flow_2Dimensional/12.2%3A_Oblique_Shock). | Opening explanation of flow turning and normal/tangential velocity components. Several equations have rendering errors, and the sentence about sound speed needs care: static sound speed changes with temperature. NACA 1135 supplies the equations used in the tests. |
+| S4 | Thomas D. Economon, Francisco Palacios, Sean R. Copeland, Trent W. Lukaczyk and Juan J. Alonso. 2016. *SU2: An Open-Source Suite for Multiphysics Simulation and Design*. AIAA Journal 54(3), 828–846. [DOI: 10.2514/1.J053813](https://doi.org/10.2514/1.J053813), [article copy](https://stuff.mit.edu/afs/athena/software/su2/su2_v5.0/1.Ej053813.pdf). | Abstract and software design discussion, pp. 828–829. Explains the open, extensible numerical software. It does not certify our settings or SU2 8.6.0 accuracy. |
+| S5 | Patrick J. Roache. 1998. *Verification of Codes and Calculations*. AIAA Journal 36(5), 696–702. [DOI: 10.2514/2.457](https://doi.org/10.2514/2.457), [article copy](https://eclass.upatras.gr/modules/document/file.php/MECH1137/Y%CE%A0%CE%9F%CE%9B%CE%9F%CE%93%CE%99%CE%A3%CE%A4%CE%99%CE%9A%CE%97_%CE%9C%CE%97%CE%A7_%CE%A1%CE%95%CE%A5%CE%A3%CE%A4/%CE%92%CE%BF%CE%B7%CE%B8%CE%B7%CE%BC%CE%B1%CF%84%CE%B1/Papers_4Verification_Validation/Roache.pdf). | Definitions, verification of calculations, and grid versus iterative convergence. A small residual differs from a small mesh error. This is the 1998 article, not Roache's separate book. |
+| S6 | Christopher J. Roy. 2005. *Review of code and solution verification procedures for computational simulation*. Journal of Computational Physics 205(1), 131–156. [DOI: 10.1016/j.jcp.2004.10.036](https://doi.org/10.1016/j.jcp.2004.10.036), [article text](https://www.academia.edu/18574073/Review_of_code_and_solution_verification_procedures_for_computational_simulation). | Introduction and sections 2.3.1–2.3.2 on formal and observed accuracy. The publisher endpoint was inaccessible; the linked article text was read. Smoothness and the refinement range affect observed accuracy. |
+| S7 | NASA Glenn Research Center. *Oblique Shock Waves*. Educational webpage, no publication date used. [NASA page](https://www.grc.nasa.gov/www/k-12/airplane/oblique.html). | Shock relations and ideal-gas assumptions; supporting explanation for the analytical solver. |
 
-The original brief names textbooks and research papers as future reading. They are not presented here as sources newly read or verified during publication.
+## Other software and check sources
+
+- [SU2 8.6.0 release](https://github.com/su2code/SU2/releases/tag/v8.6.0), [ParaView downloads](https://www.paraview.org/download/) and [Python downloads](https://www.python.org/downloads/): obtain software separately.
+- [Educational oblique-shock example](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/oblique-shock.html): the original rounded-value test remains a secondary check. The new 64-case test builds its reference from conservation laws without the webpage or production shock formulas.
+- [MIT license text](https://opensource.org/license/mit) and [CC BY 4.0 legal terms](https://creativecommons.org/licenses/by/4.0/legalcode.en): sources for the owner-selected reuse terms.
+
+The literature supports methods and terminology. It does not establish that this project is peer reviewed, formally converged or experimentally validated.

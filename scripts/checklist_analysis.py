@@ -16,7 +16,9 @@ def main():
         for method,fit in [('pressure_half',pressure_crossings(data,truth['p2_p1'],[.5])[0]),
                            ('gradient_midpoint',gradient_shock(data,False)),('gradient_parabolic',gradient_shock(data))]:
             rows.append({'mesh':mesh,'method':method,'angle_deg':fit[0],'absolute_error_deg':abs(fit[0]-truth['shock_angle_deg']),
-                         'intercept_m':fit[1],'points':len(fit[2])})
+                         'intercept_m':fit[1],'points':len(fit[2]),
+                         'evidence_label':'numerically supported' if method=='pressure_half' else 'unresolved',
+                         'uses_theoretical_pressure_jump':method=='pressure_half'})
             np.savetxt(OUT/f'{mesh}_{method}_points.csv',fit[2],delimiter=',',header='x_m,y_m',comments='')
     write_csv(OUT/'detector_comparison.csv',rows)
     with (ROOT/'datasets/v1.1/box_sensitivity.csv').open() as f: boxes=list(csv.DictReader(f))

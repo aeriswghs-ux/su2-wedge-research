@@ -39,7 +39,7 @@ The final stop requires density and energy RMS residuals below 10^-8, with a max
 
 `wedgeverify/shock.py` solves the theta–beta–Mach relation for the weak attached shock. It finds the highest turning angle that permits an attached shock and then finds the weak root. It uses normal-shock relations for the pressure, density and temperature jumps and downstream Mach number.
 
-The tests cover a published example, the zero-turn limit, invalid inputs, the attached-shock limit, and conservation relations. The [NASA source](REFERENCES.md) gives the underlying equations. The numerical benchmark test uses rounded values from an educational example; it is a check, not a replacement for reviewing the equations.
+The tests cover a published example, the zero-turn limit, invalid inputs, the attached-shock limit, and conservation relations. The new independent test solves conservation equations in shock coordinates, rebuilds velocity vectors and uses bisection on the weak branch for 64 cases, including 99.99% of the attached-shock limit. It does not call production jump formulas or root-finding code. The [source record](REFERENCES.md) identifies the equations. The older rounded webpage example remains a secondary check.
 
 ## Shock-angle measurement
 
@@ -49,7 +49,7 @@ The tests cover a published example, the zero-turn limit, invalid inputs, the at
 4. Fit a straight line `y = a(x - 0.5) + b`, allowing `b` to be nonzero.
 5. Convert the slope with `beta = arctan(a)` and report degrees.
 
-The main threshold is halfway between upstream pressure and the theoretical downstream pressure. We also use 40% and 60% of that jump. Because the threshold uses theory, this detector is not independent of the theoretical pressure jump. A detector based only on the computed pressure gradient is a useful next check.
+The main threshold is halfway between upstream pressure and the theoretical downstream pressure. We also use 40% and 60% of that jump. Because the threshold uses theory, this detector is not independent of the theoretical pressure jump: its shock-angle evidence is **numerically supported**. A computed-pressure-gradient detector has also been tested. Its evidence is **unresolved** because refinement and method choices do not give a stable detector-independent estimate. See the [paper](../paper/research-draft.md).
 
 ## Pressure, density and Mach measurements
 

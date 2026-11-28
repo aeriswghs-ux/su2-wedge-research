@@ -1,0 +1,105 @@
+........................................................................ [ 84%]
+......F......                                                            [100%]
+================================== FAILURES ===================================
+____________ test_runner_records_exact_solver_command_and_threads _____________
+
+tmp_path = WindowsPath('[USER]/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/AC/#!sandbox.{9cd3ec61-46ca-48a2-bade-cd98928625b3}/Temp/pytest-of-gumma/pytest-0/test_runner_records_exact_solv0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002397235CE30>
+
+    def test_runner_records_exact_solver_command_and_threads(tmp_path, monkeypatch):
+        for folder in ['cfg','meshes']:
+            (tmp_path/folder).mkdir()
+        for mesh in ['coarse','medium','fine']:
+            (tmp_path/f'cfg/wedge_{mesh}.cfg').write_text('CFL_NUMBER= 5.0\n')
+        solver=tmp_path/'SU2_CFD.exe';solver.write_bytes(b'test stub')
+        monkeypatch.setattr(run_study,'__file__',str(tmp_path/'scripts/run_study.py'))
+        monkeypatch.setattr(run_study.sys,'argv',['run_study','--su2',str(solver),'--name','test','--threads','3'])
+        recorded=[]
+        def fake_run(command, **kwargs):
+            if command[0]==str(solver):
+                recorded.append(command)
+                assert kwargs['env']['OMP_NUM_THREADS']=='3'
+                kwargs['stdout'].write('All convergence criteria satisfied.\n')
+            return SimpleNamespace(returncode=0)
+        monkeypatch.setattr(run_study.subprocess,'run',fake_run)
+>       run_study.main()
+
+tests\test_run_manifest.py:23:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\run_study.py:35: in main
+    'python':sys.version,'os':platform.platform(),'cpu':platform.processor(),
+                              ^^^^^^^^^^^^^^^^^^^
+[USER]\AppData\Local\Programs\Python\Python312\Lib\platform.py:1260: in platform
+    rel, vers, csd, ptype = win32_ver(version)
+                            ^^^^^^^^^^^^^^^^^^
+[USER]\AppData\Local\Programs\Python\Python312\Lib\platform.py:450: in win32_ver
+    version, csd, ptype, is_client = _win32_ver(version, csd, ptype)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[USER]\AppData\Local\Programs\Python\Python312\Lib\platform.py:414: in _win32_ver
+    version = _syscmd_ver()[2]
+              ^^^^^^^^^^^^^
+[USER]\AppData\Local\Programs\Python\Python312\Lib\platform.py:283: in _syscmd_ver
+    info = subprocess.check_output(cmd,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+timeout = None, popenargs = ('ver',)
+kwargs = {'stdin': -3, 'stderr': -3, 'text': True, 'encoding': 'locale', ...}
+
+    def check_output(*popenargs, timeout=None, **kwargs):
+        r"""Run command with arguments and return its output.
+
+        If the exit code was non-zero it raises a CalledProcessError.  The
+        CalledProcessError object will have the return code in the returncode
+        attribute and output in the output attribute.
+
+        The arguments are the same as for the Popen constructor.  Example:
+
+        >>> check_output(["ls", "-l", "/dev/null"])
+        b'crw-rw-rw- 1 root root 1, 3 Oct 18  2007 /dev/null\n'
+
+        The stdout argument is not allowed as it is used internally.
+        To capture standard error in the result, use stderr=STDOUT.
+
+        >>> check_output(["/bin/sh", "-c",
+        ...               "ls -l non_existent_file ; exit 0"],
+        ...              stderr=STDOUT)
+        b'ls: non_existent_file: No such file or directory\n'
+
+        There is an additional optional argument, "input", allowing you to
+        pass a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it too will be used internally.  Example:
+
+        >>> check_output(["sed", "-e", "s/foo/bar/"],
+        ...              input=b"when in the course of fooman events\n")
+        b'when in the course of barman events\n'
+
+        By default, all communication is in bytes, and therefore any "input"
+        should be bytes, and the return value will be bytes.  If in text mode,
+        any "input" should be a string, and the return value will be a string
+        decoded according to locale encoding, or by "encoding" if set. Text mode
+        is triggered by setting any of text, encoding, errors or universal_newlines.
+        """
+        for kw in ('stdout', 'check'):
+            if kw in kwargs:
+                raise ValueError(f'{kw} argument not allowed, it will be overridden.')
+
+        if 'input' in kwargs and kwargs['input'] is None:
+            # Explicitly passing input=None was previously equivalent to passing an
+            # empty string. That is maintained here for backwards compatibility.
+            if kwargs.get('universal_newlines') or kwargs.get('text') or kwargs.get('encoding') \
+                    or kwargs.get('errors'):
+                empty = ''
+            else:
+                empty = b''
+            kwargs['input'] = empty
+
+        return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+>                  **kwargs).stdout
+                             ^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'stdout'
+
+[USER]\AppData\Local\Programs\Python\Python312\Lib\subprocess.py:467: AttributeError
+=========================== short test summary info ===========================
+FAILED tests/test_run_manifest.py::test_runner_records_exact_solver_command_and_threads
+1 failed, 84 passed in 2.18s

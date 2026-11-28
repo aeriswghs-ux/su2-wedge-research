@@ -4,7 +4,7 @@ import hashlib
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='1.3.0'
+VERSION='1.4.0'
 DIST=ROOT/'dist'
 DIST.mkdir(exist_ok=True)
 EXCLUDED={'.git','.venv','__pycache__','.pytest_cache','dist','runs','tools'}
@@ -18,10 +18,10 @@ for label in ['Setup','Verified_Results']:
             relative=p.relative_to(ROOT).as_posix()
             payload=p.read_bytes()
             hashes.append(hashlib.sha256(payload).hexdigest()+'  '+relative)
-            info=zipfile.ZipInfo('su2-wedge-research/'+relative,date_time=(2026,11,27,0,0,0))
+            info=zipfile.ZipInfo('su2-wedge-research/'+relative,date_time=(2026,11,28,0,0,0))
             info.compress_type=zipfile.ZIP_DEFLATED
             z.writestr(info,payload)
-        info=zipfile.ZipInfo('su2-wedge-research/MANIFEST.sha256',date_time=(2026,11,27,0,0,0))
+        info=zipfile.ZipInfo('su2-wedge-research/MANIFEST.sha256',date_time=(2026,11,28,0,0,0))
         info.compress_type=zipfile.ZIP_DEFLATED
         z.writestr(info,'\n'.join(hashes)+'\n')
     print(name,(DIST/name).stat().st_size,'bytes')

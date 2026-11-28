@@ -2,6 +2,8 @@
 
 The three recorded SU2 runs finished and met the chosen stopping checks. They used 2,400, 9,600, and 38,400 cells. Each refinement halves the spacing in both directions, which gives four times as many cells.
 
+For side-by-side main/alternate-box errors and mesh error ratios, see [the revised paper](../paper/research-draft.md). Pressure-crossing shock angles are **numerically supported** but use a theory-based threshold; gradient-detector results remain **unresolved**.
+
 ## Main comparison
 
 | Mesh | Shock angle (degrees) | Pressure ratio | Density ratio | Mach number after shock |
@@ -57,7 +59,7 @@ These are estimates from exported values, not the exact fluxes that SU2 uses int
 
 - **Checked:** three simulations ran; stopping checks passed; logs and fields exist; an independent ParaView reader opened the data.
 - **Supported by the numbers:** this simple case agrees closely with the equations using the stated method.
-- **Still needs study:** measurement-box choices, a different shock detector, boundary placement, and whether further refinement follows a stable pattern.
+- **Still needs study:** measurement-box choices, resolving the tested gradient shock detector, boundary placement, and whether further refinement follows a stable pattern.
 - **Not shown:** real-air experiments, friction, heating, hypersonic gas effects, or accuracy for other shapes and flows.
 
 There is no claim of a formal convergence order, peer review, or physical validation. See the [full execution record](../results/VERIFIED_REPORT.md) for the original technical audit.

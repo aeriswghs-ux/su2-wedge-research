@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -31,7 +32,10 @@ def main():
         config.write_text(config.read_text().replace('CFL_NUMBER= 5.0',f'CFL_NUMBER= {args.cfl:.1f}'))
     manifest={'started_utc':datetime.now(timezone.utc).isoformat(),'threads':args.threads,
               'solver_sha256':hashlib.sha256(executable.read_bytes()).hexdigest(),
-              'python':sys.version,'runs':[]}
+              'python':sys.version,'os':platform.platform(),'cpu':platform.processor(),
+              'solver_path':str(executable),'working_directory':str(run),
+              'solver_version_note':'Read the version banner in each raw solver log.',
+              'runs':[]}
     manifest['cfl']=args.cfl
     env=os.environ.copy();env['OMP_NUM_THREADS']=str(args.threads)
     for level in ['coarse','medium','fine']:
@@ -44,7 +48,8 @@ def main():
         (run/f'results/raw/{level}.exitcode').write_text(str(result.returncode)+'\n')
         text=(run/f'results/raw/{level}.log').read_text(errors='replace')
         converged='All convergence criteria satisfied.' in text
-        manifest['runs'].append({'mesh':level,'exit_code':result.returncode,'converged':converged,'seconds':seconds})
+        manifest['runs'].append({'mesh':level,'command':command,'environment':{'OMP_NUM_THREADS':str(args.threads)},
+                                 'exit_code':result.returncode,'converged':converged,'seconds':seconds})
         (run/'run_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
         if result.returncode!=0 or not converged:
             raise SystemExit(f'{level} did not meet the checks. Read its log before continuing.')

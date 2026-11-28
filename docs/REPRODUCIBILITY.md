@@ -2,6 +2,8 @@
 
 The publication check used a new Python virtual environment on the same Windows computer. This is useful evidence that the setup works, but it is not a test by a different person on a different computer.
 
+For a different person, use the [one-page independent-repeat protocol](INDEPENDENT_REPEAT.md). It records the machine, software, threads and differences. The supplied November 28 review notes report a Linux Python test run and remeasurement of the saved flow files, but no SU2 execution. Those reported checks are distinct from a second-computer CFD repeat; reviewer raw execution files were not supplied.
+
 1. Installed the recorded versions in `requirements-lock.txt` into the new environment.
 2. Ran `pip check`: no broken package requirements were reported.
 3. Ran the original test suite: 11 passed.

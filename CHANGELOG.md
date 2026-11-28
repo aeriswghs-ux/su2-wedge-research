@@ -1,5 +1,15 @@
 # Changes
 
+## v1.4.0
+
+- Addressed the owner-supplied review notes with an evidence-linked response.
+- Added relative-path exact-byte hash lists and a checker; recovered and matched all 17 historical inputs and confirmed comment-only config changes.
+- Added owner-selected MIT code and CC BY 4.0 content/data licenses.
+- Added a sourced introduction and literature review, explicit detector evidence labels, both measurement boxes and mesh error ratios.
+- Added 64 independent conservation-based shock cases, integrity checks and run-metadata checks: 85 tests passed.
+- Added a second-computer repeat protocol and exact command/thread metadata for future primary-runner studies.
+- Updated stale current-source text. Preserved raw results and historical material. No new CFD runs; independent CFD reproduction remains open.
+
 ## v1.3.0
 
 - Added native ParaView images for Mach, pressure and density, with fixed color ranges across meshes.

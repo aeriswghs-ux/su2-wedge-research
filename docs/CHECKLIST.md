@@ -3,7 +3,7 @@
 Status: November 27, 2026. This records what was actually done, not just planned.
 
 - [x] Prepared plain-English explanations and optional learning exercises.
-- [x] Repeated the automated checks: 18 tests passed.
+- [x] Original v1.2.0 automated checks: 18 tests passed. See REVIEW_RESPONSE.md for current checks.
 - [x] Completed four fresh three-mesh studies: 12 successful, converged simulations.
 - [x] Compared all five measurement areas, including the larger errors.
 - [x] Tested CFL 10 on coarse, medium and fine meshes, twice each, with matched CFL 5 controls.
@@ -13,7 +13,7 @@ Status: November 27, 2026. This records what was actually done, not just planned
 - [ ] Another person repeats the study on a different computer.
 - [ ] An independent reviewer checks the paper and the research team addresses their findings.
 
-The repeat runs used the same computer and software environment. They do not satisfy independent reproduction. The review packet has not been sent; no recipient was supplied and no review has occurred.
+The repeat runs used the same computer and software environment. They do not satisfy independent reproduction. The review packet has not been sent. Review notes supplied by the owner on November 28 were addressed in the linked REVIEW_RESPONSE.md; this is not a claim of formal peer review.
 
 ## New solver results
 

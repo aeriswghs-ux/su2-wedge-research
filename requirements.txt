@@ -1,4 +1,4 @@
-# Tested in creation environment on 2026-11-26; lock exact versions in final paper.
+# Supported ranges for experiments; use requirements-lock.txt to repeat the recorded environment.
 scipy>=1.11,<2
 pytest>=7,<10
 numpy>=1.24,<3

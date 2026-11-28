@@ -20,7 +20,7 @@ The release combines that evidence with updated documentation and safer commands
 - Added simple-English guides, package versions, a separate-run command, and release checksums.
 - Kept numerical solver data, earlier attempts, and the measurement limitations.
 
-Some original hash lists describe files before these documentation and privacy edits. Use `MANIFEST.sha256` in each release ZIP to verify that ZIP's contents. The exact original ZIP was not reuploaded because its public copy now uses these path substitutions.
+Some original hash lists describe files before these documentation and privacy edits. The November 28 investigation recovered and matched all 17 historical inputs; all three config differences were comment-only. See [the current integrity guide](../integrity/README.md) and [audit](../results/review/historical_hash_audit.json). Use `MANIFEST.sha256` in each release ZIP to verify that ZIP's contents. The exact original ZIP was not reuploaded because its public copy now uses these path substitutions.
 
 ## Dates and assistance
 

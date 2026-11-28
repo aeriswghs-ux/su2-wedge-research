@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-28",
+  "comparison_release": "v1.3.0",
+  "historical_rows": 17,
+  "all_original_files_matched": true,
+  "files": [
+    {
+      "path": "cfg/wedge_coarse.cfg",
+      "historical_sha256": "f21ca046b1fc0e2457c0b7631c742c336b5f1259823299f7d6d256628da66325",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "65cddafe644e114bbd7a374854f7f43e2808ab8479e77fc5f19676e4e96958f3",
+      "matches_after_only_line_ending_normalization": false,
+      "only_first_comment_changed": true
+    },
+    {
+      "path": "cfg/wedge_fine.cfg",
+      "historical_sha256": "1bc4ef80854fe55f43ade2df50c1a178a939ceadb72bfe4c7b92a4dab93edf05",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "2f3057e99174526f6368399101c7e5265cc6de2b85a2f70ef869f60f71b1b0ae",
+      "matches_after_only_line_ending_normalization": false,
+      "only_first_comment_changed": true
+    },
+    {
+      "path": "cfg/wedge_medium.cfg",
+      "historical_sha256": "9f070df7e64a2ba36d0fd754883b4971ed9a6223d1466e5473749911107bfedf",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "b3d042a61c0b49628610fc7da3a79acc7dbb6777ad17638e783a4788fca3b52e",
+      "matches_after_only_line_ending_normalization": false,
+      "only_first_comment_changed": true
+    },
+    {
+      "path": "meshes/wedge_coarse.su2",
+      "historical_sha256": "084eeb78a29b2bf64b6e00f16cb9e9f6f533cc3db05a09d3db5342ac20d9a503",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "084eeb78a29b2bf64b6e00f16cb9e9f6f533cc3db05a09d3db5342ac20d9a503",
+      "matches_after_only_line_ending_normalization": true
+    },
+    {
+      "path": "meshes/wedge_fine.su2",
+      "historical_sha256": "5369f49e19c44596b4076f8da556386d832703011901e72add9e13bc7c8d4357",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "5369f49e19c44596b4076f8da556386d832703011901e72add9e13bc7c8d4357",
+      "matches_after_only_line_ending_normalization": true
+    },
+    {
+      "path": "meshes/wedge_medium.su2",
+      "historical_sha256": "a85b32990398a8da47aa4d13bf99a68b3e4cdc102fc9a7f4af2604cd517caaaa",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "a85b32990398a8da47aa4d13bf99a68b3e4cdc102fc9a7f4af2604cd517caaaa",
+      "matches_after_only_line_ending_normalization": true
+    },
+    {
+      "path": "scripts/__init__.py",
+      "historical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_after_only_line_ending_normalization": true
+    },
+    {
+      "path": "scripts/analyze_runs.py",
+      "historical_sha256": "98b592cd0944cf6aad816f81033cd3d5a23d8551f1d14878a9a1eab186fd0839",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "1917eeade873f7910993d4614141de2da48b748c93c09c530f519423dc400370",
+      "matches_after_only_line_ending_normalization": false
+    },
+    {
+      "path": "scripts/inspect_flow.py",
+      "historical_sha256": "3556258a7f10a54e3de1a4a70585f804722da6c3e3a7bbcf95175c9fdc92aa3f",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "3556258a7f10a54e3de1a4a70585f804722da6c3e3a7bbcf95175c9fdc92aa3f",
+      "matches_after_only_line_ending_normalization": true
+    },
+    {
+      "path": "scripts/make_configs.py",
+      "historical_sha256": "4e2af4b4fe3267976bc486801c6788f1e364ab50a1548b98a40e3f4ee6f0ac35",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "12a225b5d1abbce1fdf74d5ec2bb0d5a906de3cef47d7bb5bb7225b3a62f93e3",
+      "matches_after_only_line_ending_normalization": false
+    },
+    {
+      "path": "scripts/make_figures.py",
+      "historical_sha256": "e0c891039dd9282f282906d8149f357987b0fbd680cec43466146f755f9130a5",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "e0c891039dd9282f282906d8149f357987b0fbd680cec43466146f755f9130a5",
+      "matches_after_only_line_ending_normalization": true
+    },
+    {
+      "path": "scripts/verify_with_paraview.py",
+      "historical_sha256": "2316403f28346f02ff410bafa8b22d7cc641a18cfee79370375e4d9aa4c81ba6",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "2316403f28346f02ff410bafa8b22d7cc641a18cfee79370375e4d9aa4c81ba6",
+      "matches_after_only_line_ending_normalization": true
+    },
+    {
+      "path": "scripts/write_verified_report.py",
+      "historical_sha256": "b76666750c6fcdb235bd3ac7f935f6e3c5448682a172a265deefc544282f08c1",
+      "original_workspace_matches": true,
+      "in_v1_3_0": false
+    },
+    {
+      "path": "wedgeverify/__init__.py",
+      "historical_sha256": "a828f384db13c6a5b669a5cf3a9265bbb0252d3bf81c6236d170e60dac6839cd",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "a828f384db13c6a5b669a5cf3a9265bbb0252d3bf81c6236d170e60dac6839cd",
+      "matches_after_only_line_ending_normalization": true
+    },
+    {
+      "path": "wedgeverify/comparison.py",
+      "historical_sha256": "c5110aa12f8d53035b3dd23f03400454d842602078fed545ee77906f34c60d68",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "c5110aa12f8d53035b3dd23f03400454d842602078fed545ee77906f34c60d68",
+      "matches_after_only_line_ending_normalization": true
+    },
+    {
+      "path": "wedgeverify/mesh.py",
+      "historical_sha256": "a4bc7280c1a134259d6c7800b0b797b006a994d107682912e004b009ca1ef7ed",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "a4bc7280c1a134259d6c7800b0b797b006a994d107682912e004b009ca1ef7ed",
+      "matches_after_only_line_ending_normalization": true
+    },
+    {
+      "path": "wedgeverify/shock.py",
+      "historical_sha256": "13609a062612525bff283e8d77f4bceb5a4ab50df7afb7bf725729b8ea86768b",
+      "original_workspace_matches": true,
+      "in_v1_3_0": true,
+      "v1_3_0_sha256": "13609a062612525bff283e8d77f4bceb5a4ab50df7afb7bf725729b8ea86768b",
+      "matches_after_only_line_ending_normalization": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Teacher or mentor review packet
 
-**Prepared, not sent. No review is claimed.**
+**Prepared, not sent.** Separate owner-supplied review notes were addressed on November 28; see [the response](REVIEW_RESPONSE.md). Formal peer review remains open.
 
 Please review the [research draft](../paper/research-draft.md), [method](METHOD.md), [checklist](CHECKLIST.md), and saved evidence. The project compares SU2 with shock equations for a Mach 2 ramp. It uses AI assistance, which is disclosed.
 

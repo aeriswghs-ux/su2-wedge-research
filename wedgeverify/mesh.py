@@ -1,7 +1,7 @@
 """Generate structured quadrilateral 2-D SU2 wedge-in-channel meshes.
 
 Coordinates in metres. Exterior marker orientations are consistent with
-counterclockwise interior cells. Mesh files are generated, not SU2-tested.
+counterclockwise interior cells. The three baseline meshes were run in SU2 8.6.0.
 """
 from pathlib import Path
 from math import tan, radians
