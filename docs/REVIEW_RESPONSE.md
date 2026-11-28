@@ -16,6 +16,7 @@ The owner supplied *Review Notes and Fix List: su2-wedge-research* on November 2
 ## Verification in this update
 
 - **85 tests passed:** original 18, 64 parameterized analytical cases, two file-integrity tests and one run-metadata test. See [pytest.log](../results/review/pytest.log).
+- A fresh local Git clone passed all 45 current-input and three baseline-flow fingerprints. See [fresh_clone_check.log](../results/review/fresh_clone_check.log). This checks portable file paths and exact bytes; it is not a second-computer CFD repeat.
 - The initial run-metadata test stub also intercepted Python's OS lookup and failed. It was fixed to isolate that lookup; [the failed attempt](../results/review/test_attempt1.log) is retained. This was a test-fixture problem, not a failed CFD run.
 - Regenerated detector results match the original numerical columns; only evidence labels were added. [Regeneration log](../results/review/detector_regeneration.log).
 - Reviewed error tables are rebuilt from saved measurements with `python -m scripts.review_tables`.
